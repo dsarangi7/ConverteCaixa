@@ -154,12 +154,15 @@ describe('indexable routes', () => {
     }
   });
 
-  it('redirects the retired English font-text-generator URL to the bold text generator', () => {
-    const redirects = renderRedirects();
-    expect(redirects).toContain('/en/font-text-generator /en/bold-text-generator/ 301');
-    expect(redirects).toContain('/en/font-text-generator/ /en/bold-text-generator/ 301');
-    expect(renderSitemap()).not.toContain('font-text-generator');
-    expect(SEO_ROUTES.some((route) => route.path.includes('font-text-generator'))).toBe(false);
+  it.each([
+    ['/en/font-text-generator', '/en/bold-text-generator/'],
+    ['/pt/gerador-de-fontes', '/pt/gerador-de-texto-negrito/'],
+  ])('redirects both forms of the retired URL %s directly to %s', (legacy, destination) => {
+    const redirects = renderRedirects().split('\n');
+    expect(redirects).toContain(`${legacy} ${destination} 301`);
+    expect(redirects).toContain(`${legacy}/ ${destination} 301`);
+    expect(renderSitemap()).not.toContain(legacy);
+    expect(SEO_ROUTES.some((route) => route.path === `${legacy}/`)).toBe(false);
 
     const linked = [
       ...NAV_ITEMS['pt-BR'].map((item) => item.href),
@@ -170,10 +173,10 @@ describe('indexable routes', () => {
       ...FOOTER_LINKS.en.legal.map((item) => item.href),
     ];
     for (const href of linked) {
-      expect(href).not.toContain('font-text-generator');
+      expect(href).not.toContain(legacy);
     }
     for (const [file, source] of Object.entries(pageSources)) {
-      expect(source, file).not.toContain('font-text-generator');
+      expect(source, file).not.toContain(legacy);
     }
   });
 
