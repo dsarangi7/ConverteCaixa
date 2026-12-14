@@ -30,3 +30,5 @@
 # Retired URLs. Both slash forms go straight to the live canonical, with no extra hop.
 /en/font-text-generator /en/bold-text-generator/ 301
 /en/font-text-generator/ /en/bold-text-generator/ 301
+/pt/gerador-de-fontes /pt/gerador-de-texto-negrito/ 301
+/pt/gerador-de-fontes/ /pt/gerador-de-texto-negrito/ 301

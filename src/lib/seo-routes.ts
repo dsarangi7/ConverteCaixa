@@ -61,6 +61,8 @@ const ROUTE_DEFINITIONS: RouteDefinition[] = [
 export const LEGACY_REDIRECTS: ReadonlyArray<{ from: string; to: string }> = [
   { from: '/en/font-text-generator', to: '/en/bold-text-generator/' },
   { from: '/en/font-text-generator/', to: '/en/bold-text-generator/' },
+  { from: '/pt/gerador-de-fontes', to: '/pt/gerador-de-texto-negrito/' },
+  { from: '/pt/gerador-de-fontes/', to: '/pt/gerador-de-texto-negrito/' },
 ];
 
 export const SEO_ROUTES: SeoRoute[] = ROUTE_DEFINITIONS.map((route) => ({
